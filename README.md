@@ -16,7 +16,7 @@ A solução proposta utiliza:
 
 - **Base pública no Airtable (somente leitura):** [ONG Vida Plena — Gestão de Eventos](https://airtable.com/appDJm7BfVxmbud21/shrciuhOiOEcJzwN1)
 - **Cenário compartilhado no Make.com (público):** [ONG Vida Plena — Confirmação de Inscrição](https://us2.make.com/public/shared-scenario/WyO56PJ9a44/ong-vida-plena-confirmacao-de-inscrica)
-- **Link do Vídeo Pitch no YouTube (público ou não listado):** `[COLAR LINK DO YOUTUBE AQUI]`
+- **Vídeo Pitch:** [Assistir apresentação (Google Drive)](https://drive.google.com/file/d/1DGqn9vST2B6LEgPENZsY3aLJcEBPPzfB/view?usp=sharing)
 
 ---
 
@@ -45,8 +45,8 @@ A solução proposta utiliza:
 ## Checklist de Entrega no AVA
 
 - [x] **Entregável 1 — Parte Teórica (1,5 pts):** `docs/parte-teorica/Parte_Teorica_ONG_Vida_Plena.pdf` pronto e validado com exatamente 2 páginas.
-- [ ] **Entregável 2 — Parte Prática (3,5 pts):**
-  - [x] Base no Airtable configurada (`Eventos`, `Beneficiários`, `Inscrições`), relacionamentos `N:N`, fórmulas, views, formulário com `Aceite_LGPD`, automação nativa e Dashboard publicado.
-  - [x] Automação no Make.com (`Watch records` → `Gmail` → `Update a record`) testada ao vivo com envio real de e-mail HTML e print salvo em `evidencias/05-make-cenario-integracao.png`.
-  - [ ] Salvar os prints restantes em `evidencias/` (telas do Airtable, Dashboard e e-mail recebido).
-- [ ] **Entregável 3 — Vídeo Pitch (2,0 pts):** gravar vídeo de até 4 minutos, publicar no YouTube (não listado ou público) e colar o link aqui e no AVA.
+- [x] **Entregável 2 — Parte Prática (3,5 pts):**
+  - [x] Base no Airtable configurada (`Eventos`, `Beneficiários`, `Inscrições`), relacionamentos `N:N`, fórmulas, views, formulário com `Aceite_LGPD`, automação nativa (`Inscrições` → `Beneficiários`) e Dashboard publicado com link público somente leitura.
+  - [x] Automação no Make.com (`Watch records` → `Gmail` → `Update a record`) testada ao vivo com envio real de e-mail HTML e cenário público compartilhado.
+  - [x] Prints de evidência salvos em `evidencias/`.
+- [x] **Entregável 3 — Vídeo Pitch (2,0 pts):** vídeo gravado e link registrado acima.
