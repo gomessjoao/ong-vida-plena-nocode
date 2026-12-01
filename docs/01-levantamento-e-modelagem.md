@@ -141,17 +141,22 @@ erDiagram
 ### Tabela 3: `Inscrições`
 | Campo | Tipo no Airtable | Descrição / Regra |
 | :--- | :--- | :--- |
-| `Codigo_Inscricao` | Single line text *(Primary)* | Identificador da inscrição (`INS-001`...) ou fórmula concatenada. |
+| `Codigo_Inscricao` | Formula *(Primary)* | Gerado automaticamente via `Autonumber` (`Num`): `"INS-" & RIGHT("000" & {Num}, 3)`. |
 | `Beneficiario` | Link to `Beneficiários` *(1 registro)* | Chave estrangeira lógica apontando para o beneficiário. |
 | `Evento` | Link to `Eventos` *(1 registro)* | Chave estrangeira lógica apontando para o evento. |
-| `Data_Inscricao` | Date / Created time | Data de registro da inscrição. |
-| `Status_Inscricao` | Single select | `Confirmada`, `Lista de Espera`, `Presente`, `Ausente`, `Cancelada`. |
-| `Email_Beneficiario` | Lookup (`Beneficiario → Email`) | Traz o e-mail direto para o Make.com disparar a confirmação sem consultas extras. |
-| `Telefone_Beneficiario` | Lookup (`Beneficiario → Telefone_WhatsApp`) | Apoio rápido à equipe operacional. |
-| `Data_do_Evento` | Lookup (`Evento → Data_Evento`) | Inserida automaticamente no corpo do e-mail de confirmação. |
-| `Local_do_Evento` | Lookup (`Evento → Endereco`) | Endereço inserido no corpo do e-mail de confirmação. |
+| `Email_Beneficiario` | Email | Capturado diretamente no formulário de inscrição; sincronizado com `Beneficiários` pela automação nativa e usado pelo Make.com. |
+| `Telefone_Whatsapp` | Phone number | Contato atualizado coletado na inscrição e sincronizado automaticamente com `Beneficiários`. |
+| `Data_Nascimento` | Date | Data de nascimento confirmada na inscrição e sincronizada com `Beneficiários`. |
+| `Regiao` | Single select | Região informada na inscrição, mantendo a distribuição territorial sempre atualizada. |
+| `Aceite_LGPD` | Checkbox *(obrigatório no Form)* | Registra o aceite expresso do beneficiário para tratamento dos dados na inscrição. |
+| `Data_Inscricao` | Date | Preenchida automaticamente pela automação nativa do Airtable no envio do formulário. |
+| `Status_Inscricao` | Single select | `Confirmada` (definida automaticamente na submissão), `Lista de Espera`, `Presente`, `Ausente`, `Cancelada`. |
+| `Criado_Em` | Created time | Data/hora de criação utilizada como *Trigger field* no Make.com. |
+| `Lookups do Evento` | Lookup (`Evento`) | `Nome_do_Evento`, `Data_do_Evento`, `Horario_do_Evento` e `Local_do_Evento` inseridos no e-mail HTML. |
 | `Notificacao_Enviada` | Checkbox | Começa desmarcado em novas inscrições; marcado como `true` pelo Make.com após envio (idempotência). |
 | `Observacoes` | Long text | Notas operacionais (necessidades de acessibilidade, justificativas, feedback). |
+
+> **Sincronização automática (`Inscrições` → `Beneficiários`):** Como telefones e e-mails mudam com frequência em comunidades atendidas, o formulário de inscrição coleta diretamente os dados de contato atualizados (`Email_Beneficiario`, `Telefone_Whatsapp`, `Data_Nascimento`, `Regiao` e `Aceite_LGPD`) na tabela `Inscrições`, e uma **automação nativa do Airtable** sincroniza automaticamente essas atualizações no registro correspondente de `Beneficiários`, além de preencher `Status_Inscricao = Confirmada` e `Data_Inscricao`.
 
 ---
 

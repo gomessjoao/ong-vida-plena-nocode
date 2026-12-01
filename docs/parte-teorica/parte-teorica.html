@@ -18,8 +18,8 @@
 
     body {
       font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 9.1pt;
-      line-height: 1.42;
+      font-size: 9pt;
+      line-height: 1.38;
       color: #1e293b;
       background: #ffffff;
     }
@@ -71,13 +71,13 @@
 
     /* Seções */
     h2 {
-      font-size: 10.2pt;
+      font-size: 10.1pt;
       font-weight: 700;
       color: #0f766e;
       border-left: 3.5px solid #0f766e;
       padding-left: 7px;
-      margin-top: 10px;
-      margin-bottom: 5px;
+      margin-top: 9px;
+      margin-bottom: 4.5px;
       letter-spacing: 0.1px;
     }
 
@@ -290,7 +290,7 @@
     <li><strong>Separação de entidades independentes:</strong> <code>Eventos</code> e <code>Beneficiários</code> existem como cadastros únicos e centrais. Qualquer atualização de telefone ou endereço é feita uma única vez e refletida em toda a base.</li>
     <li><strong>Resolução da relação Muitos-para-Muitos (N:N):</strong> Como um beneficiário pode participar de diversos eventos e um evento recebe múltiplos beneficiários, criou-se a entidade associativa <code>Inscrições</code>. Ela transforma o vínculo <code>N:N</code> em dois relacionamentos <code>1:N</code>, permitindo registrar data, status (<em>Confirmada</em>, <em>Presente</em>, <em>Ausente</em>) e controle de envio de notificação por participação.</li>
     <li><strong>Atributos derivados em tempo real:</strong> Em vez de armazenar valores estáticos que ficam defasados, a <code>Idade</code> é calculada dinamicamente a partir de <code>Data_Nascimento</code>, e os indicadores <code>Total_Inscritos</code>, <code>Vagas_Disponiveis</code> e <code>Taxa_Ocupacao</code> são computados via <em>Count</em> e <em>Formula</em>. Da mesma forma, campos de <em>Lookup</em> tornam o histórico de eventos imediatamente visível na ficha de cada beneficiário.</li>
-    <li><strong>Desenho orientado à automação:</strong> A inclusão de campos de <em>Lookup</em> em <code>Inscrições</code> (trazendo e-mail, data e endereço do evento) e da flag booleana <code>Notificacao_Enviada</code> garante idempotência na automação, impedindo reenvios acidentais.</li>
+    <li><strong>Desenho orientado à automação:</strong> A coleta de e-mail, WhatsApp, região e aceite LGPD diretamente em <code>Inscrições</code> permite que uma automação nativa mantenha <code>Beneficiários</code> sempre atualizado, enquanto <em>Lookups</em> do evento e a flag <code>Notificacao_Enviada</code> garantem envios completos e idempotentes no Make.com.</li>
   </ul>
 
   <h2>3. Justificativas para a Escolha das Ferramentas (Airtable + Make.com)</h2>
@@ -361,8 +361,8 @@
       <text x="274" y="63" fill="#1d4ed8" font-size="8.6" font-weight="600">FK  Beneficiario → Beneficiários</text>
       <text x="274" y="76" fill="#1d4ed8" font-size="8.6" font-weight="600">FK  Evento → Eventos</text>
       <text x="274" y="89" fill="#334155" font-size="8.6">Data_Inscricao (Date)</text>
-      <text x="274" y="102" fill="#334155" font-size="8.6">Status_Inscricao (Single Select)</text>
-      <text x="274" y="115" fill="#334155" font-size="8.6">Lookups: Email, Data, Horário, Local</text>
+      <text x="274" y="102" fill="#334155" font-size="8.6">Email, WhatsApp, Região, Aceite_LGPD</text>
+      <text x="274" y="115" fill="#334155" font-size="8.6">Lookups Evento: Nome, Data, Hor., Local</text>
       <text x="274" y="129" fill="#b45309" font-size="8.5" font-weight="600">Notificacao_Enviada (Make.com)</text>
       <text x="274" y="142" fill="#334155" font-size="8.6">Observacoes (Long Text)</text>
 
@@ -417,14 +417,14 @@
       </tr>
       <tr>
         <td><strong>Inscrições</strong></td>
-        <td><code>Codigo_Inscricao</code> (fórmula via <code>Autonumber</code>), <code>Beneficiario</code>, <code>Evento</code>, <code>Data_Inscricao</code>, <code>Status_Inscricao</code>, <em>Lookups</em> (nome, e-mail, evento, data, horário, local), <code>Aceite_LGPD</code> e <code>Notificacao_Enviada</code>.</td>
+        <td><code>Codigo_Inscricao</code> (fórmula via <code>Autonumber</code>), <code>Beneficiario</code>, <code>Evento</code>, <code>Email_Beneficiario</code>, <code>Telefone_Whatsapp</code>, <code>Data_Nascimento</code>, <code>Regiao</code>, <code>Aceite_LGPD</code>, <code>Data_Inscricao</code>, <code>Status_Inscricao</code>, <em>Lookups do Evento</em> e <code>Notificacao_Enviada</code>.</td>
         <td><strong>N:1</strong> com <code>Beneficiários</code> e <code>Eventos</code>. Views: <em>Lista por Evento</em>, <em>Formulário de Inscrição</em> e <em>Pendentes de Notificação</em> (gatilho Make.com).</td>
       </tr>
     </tbody>
   </table>
 
   <p>
-    <strong>Integrações e Automações:</strong> Ao submeter o <em>Formulário de Inscrição</em> do Airtable (com aceite obrigatório da LGPD), uma <strong>automação nativa do Airtable</strong> preenche instantaneamente <code>Status_Inscricao = Confirmada</code> e <code>Data_Inscricao</code>, inserindo o registro na view filtrada <code>Pendentes de Notificação</code>. Na sequência, o cenário no <strong>Make.com</strong> (<em>Watch records → Gmail Send an email → Update a record</em>) captura a inscrição, envia um e-mail HTML personalizado ao beneficiário com data, horário e endereço e marca <code>Notificacao_Enviada = true</code>, garantindo rastreabilidade e idempotência.
+    <strong>Integrações e Automações:</strong> Ao submeter o <em>Formulário de Inscrição</em> (com e-mail, WhatsApp, região e <code>Aceite_LGPD</code> obrigatório), uma <strong>automação nativa do Airtable</strong> sincroniza automaticamente os dados de contato no cadastro de <code>Beneficiários</code> (evitando informações obsoletas) e preenche <code>Status_Inscricao = Confirmada</code> e <code>Data_Inscricao</code>. O registro entra na view <code>Pendentes de Notificação</code>, onde o cenário do <strong>Make.com</strong> (<em>Watch records → Gmail Send an email → Update a record</em>) dispara o e-mail HTML de confirmação e marca <code>Notificacao_Enviada = true</code>.
   </p>
 
   <h2>5. Ética, Privacidade e Segurança da Informação (LGPD)</h2>
