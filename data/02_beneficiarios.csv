@@ -1,0 +1,16 @@
+Nome_Completo,Codigo_Beneficiario,Data_Nascimento,Telefone_WhatsApp,Email,Regiao,Consentimento_LGPD
+Maria Aparecida Silva,BEN-001,1961-04-12,(11) 90000-1001,maria.silva@exemplo.org.br,Heliópolis (Zona Sul),true
+João Carlos Ferreira,BEN-002,1988-09-23,(11) 90000-1002,joao.ferreira@exemplo.org.br,Capão Redondo (Zona Sul),true
+Ana Paula Santos,BEN-003,1995-02-17,(11) 90000-1003,ana.santos@exemplo.org.br,Cidade Tiradentes (Zona Leste),true
+José Roberto Almeida,BEN-004,1958-11-05,(11) 90000-1004,jose.almeida@exemplo.org.br,Heliópolis (Zona Sul),true
+Fernanda Costa Lima,BEN-005,1992-07-30,(11) 90000-1005,fernanda.lima@exemplo.org.br,Grajaú (Zona Sul),true
+Lucas Gabriel Pereira,BEN-006,2001-03-14,(11) 90000-1006,lucas.pereira@exemplo.org.br,Osasco,true
+Patrícia Oliveira Souza,BEN-007,1984-12-09,(11) 90000-1007,patricia.souza@exemplo.org.br,Brasilândia (Zona Norte),true
+Antônio Marcos Rocha,BEN-008,1973-06-21,(11) 90000-1008,antonio.rocha@exemplo.org.br,Itaquera (Zona Leste),true
+Camila Rodrigues Alves,BEN-009,1998-08-19,(11) 90000-1009,camila.alves@exemplo.org.br,Guarulhos,true
+Sônia Regina Martins,BEN-010,1964-01-28,(11) 90000-1010,sonia.martins@exemplo.org.br,Capão Redondo (Zona Sul),true
+Diego Henrique Barbosa,BEN-011,1990-05-11,(11) 90000-1011,diego.barbosa@exemplo.org.br,Diadema,true
+Juliana Cristina Ribeiro,BEN-012,1986-10-03,(11) 90000-1012,juliana.ribeiro@exemplo.org.br,Brasilândia (Zona Norte),true
+Pedro Henrique Nascimento,BEN-013,2003-04-27,(11) 90000-1013,pedro.nascimento@exemplo.org.br,Cidade Tiradentes (Zona Leste),true
+Rosângela Maria Gomes,BEN-014,1970-09-15,(11) 90000-1014,rosangela.gomes@exemplo.org.br,Grajaú (Zona Sul),true
+Thiago Eduardo Cardoso,BEN-015,1994-11-22,(11) 90000-1015,thiago.cardoso@exemplo.org.br,Osasco,true

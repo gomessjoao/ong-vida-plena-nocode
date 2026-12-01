@@ -1,0 +1,17 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arquivos temporários e de edição
+*.tmp
+*.bak
+~$*
+*.log
+
+# Credenciais / variáveis sensíveis (nunca versionar chaves de API ou tokens)
+.env
+.env.*
+secrets/
+*.key
+*.pem

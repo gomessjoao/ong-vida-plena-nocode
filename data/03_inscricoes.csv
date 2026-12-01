@@ -1,0 +1,31 @@
+Codigo_Inscricao,Beneficiario,Evento,Data_Inscricao,Status_Inscricao,Notificacao_Enviada,Observacoes
+INS-001,Maria Aparecida Silva,Oficina de Inclusão Digital para Idosos,2026-10-10,Presente,true,Participou integralmente e solicitou novas oficinas.
+INS-002,José Roberto Almeida,Oficina de Inclusão Digital para Idosos,2026-10-11,Presente,true,Concluiu atividade prática no smartphone.
+INS-003,Sônia Regina Martins,Oficina de Inclusão Digital para Idosos,2026-10-12,Presente,true,Veio acompanhada de familiar.
+INS-004,João Carlos Ferreira,Mutirão de Aferição de Pressão e Glicemia,2026-10-20,Presente,true,Encaminhado para acompanhamento de rotina na UBS.
+INS-005,Sônia Regina Martins,Mutirão de Aferição de Pressão e Glicemia,2026-10-20,Presente,true,Exames dentro dos parâmetros normais.
+INS-006,Fernanda Costa Lima,Mutirão de Aferição de Pressão e Glicemia,2026-10-21,Presente,true,Recebeu orientação nutricional.
+INS-007,Rosângela Maria Gomes,Mutirão de Aferição de Pressão e Glicemia,2026-10-22,Ausente,true,Justificou ausência por motivo de trabalho.
+INS-008,Ana Paula Santos,Curso Prático de Currículo e Entrevistas,2026-11-01,Presente,true,Atualizou currículo e cadastrou perfil no LinkedIn.
+INS-009,Pedro Henrique Nascimento,Curso Prático de Currículo e Entrevistas,2026-11-02,Presente,true,Primeira experiência de busca por jovem aprendiz.
+INS-010,Lucas Gabriel Pereira,Curso Prático de Currículo e Entrevistas,2026-11-03,Presente,true,Participou da simulação de entrevista.
+INS-011,Camila Rodrigues Alves,Curso Prático de Currículo e Entrevistas,2026-11-04,Presente,true,Solicitou indicação para curso de vendas.
+INS-012,Lucas Gabriel Pereira,Introdução ao Excel e Planilhas para Trabalho,2026-11-15,Presente,true,Ótimo desempenho nos exercícios de fórmulas.
+INS-013,Thiago Eduardo Cardoso,Introdução ao Excel e Planilhas para Trabalho,2026-11-15,Presente,true,Interesse em controle de estoque.
+INS-014,Ana Paula Santos,Introdução ao Excel e Planilhas para Trabalho,2026-11-16,Presente,true,Segundo evento concluído na ONG.
+INS-015,Diego Henrique Barbosa,Introdução ao Excel e Planilhas para Trabalho,2026-11-18,Presente,true,Concluiu certificado de participação.
+INS-016,Patrícia Oliveira Souza,Workshop de Empreendedorismo e MEI,2026-11-24,Confirmada,true,Empreendedora de alimentação na Brasilândia.
+INS-017,Juliana Cristina Ribeiro,Workshop de Empreendedorismo e MEI,2026-11-24,Confirmada,true,Interesse em formalizar prestação de serviços.
+INS-018,João Carlos Ferreira,Workshop de Empreendedorismo e MEI,2026-11-25,Confirmada,true,Deseja abrir MEI de manutenção residencial.
+INS-019,Thiago Eduardo Cardoso,Workshop de Empreendedorismo e MEI,2026-11-26,Confirmada,true,Segunda inscrição no trimestre.
+INS-020,Antônio Marcos Rocha,Workshop de Empreendedorismo e MEI,2026-11-27,Confirmada,true,Última vaga preenchida (evento lotado).
+INS-021,Fernanda Costa Lima,Campanha de Saúde Bucal e Nutrição Familiar,2026-11-27,Confirmada,true,Inscrita com foco em nutrição infantil.
+INS-022,Rosângela Maria Gomes,Campanha de Saúde Bucal e Nutrição Familiar,2026-11-28,Confirmada,true,Confirmou presença no turno da manhã.
+INS-023,Maria Aparecida Silva,Campanha de Saúde Bucal e Nutrição Familiar,2026-11-28,Confirmada,true,Segunda participação em ações da ONG.
+INS-024,Antônio Marcos Rocha,Oficina de Smartphone e Serviços Públicos (Gov.br),2026-11-28,Confirmada,true,Deseja regularizar acesso ao Meu INSS.
+INS-025,José Roberto Almeida,Oficina de Smartphone e Serviços Públicos (Gov.br),2026-11-29,Confirmada,true,Dando continuidade após oficina de inclusão digital.
+INS-026,Maria Aparecida Silva,Oficina de Smartphone e Serviços Públicos (Gov.br),2026-11-29,Confirmada,true,Terceira inscrição registrada com histórico ativo.
+INS-027,Camila Rodrigues Alves,Curso Básico de Atendimento ao Cliente e Vendas,2026-11-29,Confirmada,true,Dando sequência à trilha de empregabilidade.
+INS-028,Pedro Henrique Nascimento,Curso Básico de Atendimento ao Cliente e Vendas,2026-11-29,Confirmada,true,Interesse em vagas no comércio de Guarulhos e Zona Leste.
+INS-029,Diego Henrique Barbosa,Oficina de Ferramentas Digitais e Segurança na Web,2026-11-30,Confirmada,true,Interessado em proteção contra golpes em apps bancários.
+INS-030,Patrícia Oliveira Souza,Curso Básico de Atendimento ao Cliente e Vendas,2026-11-30,Confirmada,true,Busca aprimorar atendimento aos clientes do próprio negócio.

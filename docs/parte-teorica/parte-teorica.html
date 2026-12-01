@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parte Teórica — ONG Vida Plena | Banco de Dados Visuais</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 11mm 13mm 11mm 13mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 9.1pt;
+      line-height: 1.42;
+      color: #1e293b;
+      background: #ffffff;
+    }
+
+    /* Cabeçalho */
+    .header {
+      border-bottom: 2.5px solid #0f766e;
+      padding-bottom: 8px;
+      margin-bottom: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .header-left .institution {
+      font-size: 7.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #0f766e;
+      margin-bottom: 2px;
+    }
+
+    .header-left h1 {
+      font-size: 13.5pt;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .header-left .subtitle {
+      font-size: 8.5pt;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .header-right {
+      text-align: right;
+      font-size: 7.8pt;
+      color: #475569;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+
+    .header-right strong {
+      color: #0f172a;
+    }
+
+    /* Seções */
+    h2 {
+      font-size: 10.2pt;
+      font-weight: 700;
+      color: #0f766e;
+      border-left: 3.5px solid #0f766e;
+      padding-left: 7px;
+      margin-top: 10px;
+      margin-bottom: 5px;
+      letter-spacing: 0.1px;
+    }
+
+    p {
+      text-align: justify;
+      margin-bottom: 5px;
+    }
+
+    /* Listas compactas */
+    ul {
+      margin-left: 16px;
+      margin-bottom: 5px;
+    }
+
+    li {
+      margin-bottom: 2.5px;
+      text-align: justify;
+    }
+
+    /* Grid 2 colunas para requisitos */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 7px 9px;
+    }
+
+    .card-title {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .card ul {
+      margin-left: 14px;
+      margin-bottom: 0;
+    }
+
+    .card li {
+      font-size: 8.4pt;
+      line-height: 1.35;
+      margin-bottom: 2px;
+    }
+
+    /* Tabelas */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 5px 0 7px 0;
+      font-size: 8.2pt;
+      line-height: 1.32;
+    }
+
+    thead th {
+      background: #0f766e;
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 4.5px 7px;
+      border: 1px solid #0f766e;
+    }
+
+    tbody td {
+      padding: 4px 7px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 7.9pt;
+      background: #f1f5f9;
+      padding: 0.5px 3px;
+      border-radius: 2.5px;
+      color: #0f172a;
+    }
+
+    /* Caixa do Diagrama */
+    .diagram-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 7px 8px 5px 8px;
+      margin: 6px 0 7px 0;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      font-size: 7.6pt;
+      color: #475569;
+      margin-top: 3px;
+      font-style: italic;
+    }
+
+    /* Destaque Ética / LGPD */
+    .lgpd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 5px;
+      margin-bottom: 6px;
+    }
+
+    .lgpd-item {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 3px solid #0d9488;
+      border-radius: 4px;
+      padding: 5.5px 8px;
+      font-size: 8.3pt;
+      line-height: 1.35;
+    }
+
+    .lgpd-item strong {
+      color: #115e59;
+      display: block;
+      margin-bottom: 1.5px;
+    }
+
+    .callout {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 3.5px solid #2563eb;
+      border-radius: 4px;
+      padding: 6px 9px;
+      font-size: 8.3pt;
+      line-height: 1.38;
+      margin-top: 6px;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    .footer-note {
+      margin-top: 8px;
+      padding-top: 5px;
+      border-top: 1px solid #cbd5e1;
+      font-size: 7.5pt;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PÁGINA 1 ==================== -->
+  <header class="header">
+    <div class="header-left">
+      <div class="institution">UniFECAF — Banco de Dados Visuais e Ferramentas Integradas</div>
+      <h1>Aplicação Visual No-Code para a ONG Vida Plena</h1>
+      <div class="subtitle">Modelagem Relacional, Escolha Tecnológica, Automação e Governança de Dados</div>
+    </div>
+    <div class="header-right">
+      <div><strong>Entregável:</strong> Parte Teórica</div>
+      <div><strong>Estudante:</strong> João Pedro Gomes da Silva</div>
+      <div><strong>Ano:</strong> 2026</div>
+    </div>
+  </header>
+
+  <h2>1. Levantamento de Requisitos</h2>
+  <p>
+    A <strong>ONG Vida Plena</strong> atua há mais de dez anos em comunidades periféricas da Grande São Paulo promovendo ações de <em>inclusão digital</em>, <em>capacitação profissional</em> e <em>campanhas de saúde</em>. O levantamento de requisitos partiu da análise das dores operacionais relatadas no cenário: o controle fragmentado em planilhas manuais e grupos de WhatsApp ocasionava cadastros duplicados, perda de histórico de participação e ausência de indicadores confiáveis para avaliação de um investidor social, sob a restrição crítica de que a equipe interna não possui formação em programação tradicional.
+  </p>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Requisitos Funcionais (RF)</div>
+      <ul>
+        <li><strong>RF01:</strong> Cadastrar, editar e visualizar eventos planejados e realizados (agenda e status).</li>
+        <li><strong>RF02:</strong> Registrar beneficiários com nome, idade, contato (WhatsApp/e-mail) e região.</li>
+        <li><strong>RF03:</strong> Inscrever um beneficiário em múltiplos eventos, exibindo seu histórico completo.</li>
+        <li><strong>RF04:</strong> Controlar vagas totais, inscritos ativos e taxa de ocupação por evento.</li>
+        <li><strong>RF05:</strong> Automatizar notificação de confirmação ao registrar nova inscrição.</li>
+        <li><strong>RF06:</strong> Exibir painel visual (dashboard) com métricas de impacto para investidores.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Requisitos Não Funcionais (RNF)</div>
+      <ul>
+        <li><strong>RNF01 (No-Code):</strong> Operação 100% visual, dispensando código tradicional para manutenção.</li>
+        <li><strong>RNF02 (Agilidade):</strong> Implantação rápida diante da urgência da avaliação de financiamento.</li>
+        <li><strong>RNF03 (Integridade):</strong> Eliminação de duplicidades por campos padronizados e chaves relacionais.</li>
+        <li><strong>RNF04 (Acessibilidade):</strong> Interface intuitiva acessível em nuvem por múltiplos colaboradores.</li>
+        <li><strong>RNF05 (Segurança/LGPD):</strong> Controle de permissões, consentimento expresso e sigilo de contatos.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>2. Raciocínio por Trás da Modelagem do Banco Visual</h2>
+  <p>
+    Em planilhas convencionais, equipes tendem a criar uma única tabela plana repetindo nome, telefone e região do beneficiário a cada novo evento — principal causa de inconsistência e duplicação. Na modelagem do banco visual, aplicaram-se os princípios da <strong>normalização relacional (até a 3ª Forma Normal)</strong> adaptados à simplicidade do ecossistema No-Code:
+  </p>
+  <ul>
+    <li><strong>Separação de entidades independentes:</strong> <code>Eventos</code> e <code>Beneficiários</code> existem como cadastros únicos e centrais. Qualquer atualização de telefone ou endereço é feita uma única vez e refletida em toda a base.</li>
+    <li><strong>Resolução da relação Muitos-para-Muitos (N:N):</strong> Como um beneficiário pode participar de diversos eventos e um evento recebe múltiplos beneficiários, criou-se a entidade associativa <code>Inscrições</code>. Ela transforma o vínculo <code>N:N</code> em dois relacionamentos <code>1:N</code>, permitindo registrar data, status (<em>Confirmada</em>, <em>Presente</em>, <em>Ausente</em>) e controle de envio de notificação por participação.</li>
+    <li><strong>Atributos derivados em tempo real:</strong> Em vez de armazenar valores estáticos que ficam defasados, a <code>Idade</code> é calculada dinamicamente a partir de <code>Data_Nascimento</code>, e os indicadores <code>Total_Inscritos</code>, <code>Vagas_Disponiveis</code> e <code>Taxa_Ocupacao</code> são computados via <em>Count</em> e <em>Formula</em>. Da mesma forma, campos de <em>Lookup</em> tornam o histórico de eventos imediatamente visível na ficha de cada beneficiário.</li>
+    <li><strong>Desenho orientado à automação:</strong> A inclusão de campos de <em>Lookup</em> em <code>Inscrições</code> (trazendo e-mail, data e endereço do evento) e da flag booleana <code>Notificacao_Enviada</code> garante idempotência na automação, impedindo reenvios acidentais.</li>
+  </ul>
+
+  <h2>3. Justificativas para a Escolha das Ferramentas (Airtable + Make.com)</h2>
+  <p>
+    A arquitetura combina <strong>Airtable</strong> (camada de dados visual, formulários e dashboards) e <strong>Make.com</strong> (orquestração de automações externas). A decisão considerou aderência ao perfil não técnico da ONG, rapidez de entrega, confiabilidade relacional e custo inicial acessível (planos gratuitos robustos e elegibilidade a descontos para organizações sem fins lucrativos):
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 22%;">Critério de Decisão</th>
+        <th style="width: 39%;">Airtable + Make.com (Solução Escolhida)</th>
+        <th style="width: 39%;">Alternativas Avaliadas (Supabase / Planilhas)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Usabilidade para leigos</strong></td>
+        <td>Interface familiar semelhante a planilhas, com formulários prontos e views visuais (Calendário, Kanban e Grid).</td>
+        <td>Supabase exige conhecimento de SQL/frontend; planilhas não oferecem formulários relacionais robustos.</td>
+      </tr>
+      <tr>
+        <td><strong>Poder relacional</strong></td>
+        <td>Suporte nativo a <em>Linked Records</em>, <em>Lookup</em>, <em>Count</em> e fórmulas sem escrever consultas SQL.</td>
+        <td>Planilhas dependem de <code>PROCV</code> frágil e sujeito a quebra por edição acidental.</td>
+      </tr>
+      <tr>
+        <td><strong>Prestação de contas</strong></td>
+        <td><em>Interface Designer</em> nativo permite criar dashboards em tempo real e links públicos somente leitura.</td>
+        <td>Exigem ferramentas extras de BI ou montagem manual periódica de gráficos estáticos.</td>
+      </tr>
+      <tr>
+        <td><strong>Automação integrada</strong></td>
+        <td>Make.com conecta-se via OAuth ao Airtable e Gmail/SMTP com fluxo visual auditável e fácil manutenção.</td>
+        <td>Requerem scripts customizados (Apps Script, Webhooks em código ou funções serverless).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== PÁGINA 2 ==================== -->
+  <div class="page-break"></div>
+
+  <h2>4. Descrição da Estrutura Relacional (Entidades, Atributos e Relacionamentos)</h2>
+  <p>
+    A base visual <strong>ONG Vida Plena — Gestão de Eventos</strong> é composta por três tabelas conectadas por chaves relacionais explícitas. O diagrama entidade-relacionamento abaixo sintetiza a cardinalidade e o fluxo da automação integrada:
+  </p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 740 165" width="100%" height="148" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Segoe UI', Arial, sans-serif;">
+      <!-- Entidade BENEFICIARIOS -->
+      <rect x="8" y="10" width="205" height="142" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+      <rect x="8" y="10" width="205" height="24" rx="5" fill="#0f766e"/>
+      <text x="110" y="26" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">BENEFICIÁRIOS</text>
+      <text x="16" y="49" fill="#0f172a" font-size="9" font-weight="700">PK  Nome_Completo (Text)</text>
+      <text x="16" y="63" fill="#334155" font-size="8.6">Codigo_Beneficiario (Text)</text>
+      <text x="16" y="76" fill="#334155" font-size="8.6">Data_Nascimento (Date) → Idade (F)</text>
+      <text x="16" y="89" fill="#334155" font-size="8.6">Telefone_WhatsApp | Email</text>
+      <text x="16" y="102" fill="#334155" font-size="8.6">Regiao (Single Select — Grande SP)</text>
+      <text x="16" y="115" fill="#334155" font-size="8.6">Consentimento_LGPD (Checkbox)</text>
+      <text x="16" y="129" fill="#0f766e" font-size="8.5" font-weight="600">Total_Eventos (Count)</text>
+      <text x="16" y="142" fill="#0f766e" font-size="8.5" font-weight="600">Historico_Eventos (Lookup)</text>
+
+      <!-- Entidade INSCRICOES -->
+      <rect x="266" y="10" width="208" height="142" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+      <rect x="266" y="10" width="208" height="24" rx="5" fill="#2563eb"/>
+      <text x="370" y="26" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">INSCRIÇÕES (Associativa N:N)</text>
+      <text x="274" y="49" fill="#0f172a" font-size="9" font-weight="700">PK  Codigo_Inscricao (Text/Formula)</text>
+      <text x="274" y="63" fill="#1d4ed8" font-size="8.6" font-weight="600">FK  Beneficiario → Beneficiários</text>
+      <text x="274" y="76" fill="#1d4ed8" font-size="8.6" font-weight="600">FK  Evento → Eventos</text>
+      <text x="274" y="89" fill="#334155" font-size="8.6">Data_Inscricao (Date)</text>
+      <text x="274" y="102" fill="#334155" font-size="8.6">Status_Inscricao (Single Select)</text>
+      <text x="274" y="115" fill="#334155" font-size="8.6">Lookups: Email, Data, Horário, Local</text>
+      <text x="274" y="129" fill="#b45309" font-size="8.5" font-weight="600">Notificacao_Enviada (Make.com)</text>
+      <text x="274" y="142" fill="#334155" font-size="8.6">Observacoes (Long Text)</text>
+
+      <!-- Entidade EVENTOS -->
+      <rect x="527" y="10" width="205" height="142" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+      <rect x="527" y="10" width="205" height="24" rx="5" fill="#0f766e"/>
+      <text x="629" y="26" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">EVENTOS</text>
+      <text x="535" y="49" fill="#0f172a" font-size="9" font-weight="700">PK  Nome_Evento (Text)</text>
+      <text x="535" y="63" fill="#334155" font-size="8.6">Codigo_Evento | Categoria (Select)</text>
+      <text x="535" y="76" fill="#334155" font-size="8.6">Data_Evento (Date) | Horario</text>
+      <text x="535" y="89" fill="#334155" font-size="8.6">Local_Regiao | Endereco</text>
+      <text x="535" y="102" fill="#334155" font-size="8.6">Responsavel | Vagas_Totais (Int)</text>
+      <text x="535" y="115" fill="#334155" font-size="8.6">Status (Planejado/Abertas/Lotado...)</text>
+      <text x="535" y="129" fill="#0f766e" font-size="8.5" font-weight="600">Total_Inscritos (Count)</text>
+      <text x="535" y="142" fill="#0f766e" font-size="8.5" font-weight="600">Vagas_Disponiveis | Taxa_Ocupacao</text>
+
+      <!-- Conexão BENEFICIARIOS 1:N INSCRICOES -->
+      <line x1="213" y1="80" x2="266" y2="80" stroke="#475569" stroke-width="1.6"/>
+      <line x1="221" y1="73" x2="221" y2="87" stroke="#475569" stroke-width="1.6"/>
+      <line x1="256" y1="80" x2="266" y2="73" stroke="#475569" stroke-width="1.5"/>
+      <line x1="256" y1="80" x2="266" y2="87" stroke="#475569" stroke-width="1.5"/>
+      <text x="239" y="70" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">1 : N</text>
+
+      <!-- Conexão INSCRICOES N:1 EVENTOS -->
+      <line x1="474" y1="80" x2="527" y2="80" stroke="#475569" stroke-width="1.6"/>
+      <line x1="519" y1="73" x2="519" y2="87" stroke="#475569" stroke-width="1.6"/>
+      <line x1="484" y1="80" x2="474" y2="73" stroke="#475569" stroke-width="1.5"/>
+      <line x1="484" y1="80" x2="474" y2="87" stroke="#475569" stroke-width="1.5"/>
+      <text x="500" y="70" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">N : 1</text>
+    </svg>
+    <div class="diagram-caption">Figura 1 — Modelo Entidade-Relacionamento implementado no Airtable (PK: chave primária; FK: registro vinculado; F: campo fórmula).</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 17%;">Entidade</th>
+        <th style="width: 49%;">Principais Atributos e Fórmulas</th>
+        <th style="width: 34%;">Relacionamentos e Visualizações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Eventos</strong></td>
+        <td><code>Nome_Evento</code>, <code>Codigo_Evento</code>, <code>Categoria</code>, <code>Data_Evento</code>, <code>Horario</code>, <code>Local_Regiao</code>, <code>Endereco</code>, <code>Responsavel</code>, <code>Vagas_Totais</code>, <code>Status</code>, <code>Total_Inscritos</code>, <code>Vagas_Disponiveis</code> e <code>Taxa_Ocupacao</code>.</td>
+        <td><strong>1:N</strong> com <code>Inscrições</code>. Views: <em>Grid</em>, <em>Calendário</em> (por data) e <em>Kanban</em> (por status operacional).</td>
+      </tr>
+      <tr>
+        <td><strong>Beneficiários</strong></td>
+        <td><code>Nome_Completo</code>, <code>Codigo_Beneficiario</code>, <code>Data_Nascimento</code>, <code>Idade</code> (fórmula anual automática), <code>Telefone_WhatsApp</code>, <code>Email</code>, <code>Regiao</code>, <code>Consentimento_LGPD</code>, <code>Total_Eventos</code> e <code>Historico_Eventos</code>.</td>
+        <td><strong>1:N</strong> com <code>Inscrições</code>. Views: <em>Grid agrupado por Região</em> e <em>Formulário de Cadastro</em>.</td>
+      </tr>
+      <tr>
+        <td><strong>Inscrições</strong></td>
+        <td><code>Codigo_Inscricao</code> (fórmula via <code>Autonumber</code>), <code>Beneficiario</code>, <code>Evento</code>, <code>Data_Inscricao</code>, <code>Status_Inscricao</code>, <em>Lookups</em> (nome, e-mail, evento, data, horário, local), <code>Aceite_LGPD</code> e <code>Notificacao_Enviada</code>.</td>
+        <td><strong>N:1</strong> com <code>Beneficiários</code> e <code>Eventos</code>. Views: <em>Lista por Evento</em>, <em>Formulário de Inscrição</em> e <em>Pendentes de Notificação</em> (gatilho Make.com).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    <strong>Integrações e Automações:</strong> Ao submeter o <em>Formulário de Inscrição</em> do Airtable (com aceite obrigatório da LGPD), uma <strong>automação nativa do Airtable</strong> preenche instantaneamente <code>Status_Inscricao = Confirmada</code> e <code>Data_Inscricao</code>, inserindo o registro na view filtrada <code>Pendentes de Notificação</code>. Na sequência, o cenário no <strong>Make.com</strong> (<em>Watch records → Gmail Send an email → Update a record</em>) captura a inscrição, envia um e-mail HTML personalizado ao beneficiário com data, horário e endereço e marca <code>Notificacao_Enviada = true</code>, garantindo rastreabilidade e idempotência.
+  </p>
+
+  <h2>5. Ética, Privacidade e Segurança da Informação (LGPD)</h2>
+  <p>
+    Como a ONG Vida Plena atende cidadãos em contextos de vulnerabilidade socioeconômica, o tratamento de dados pessoais exige rigor ético e conformidade com a <strong>Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018)</strong>. As seguintes salvaguardas foram incorporadas desde a concepção (<em>Privacy by Design</em>):
+  </p>
+
+  <div class="lgpd-grid">
+    <div class="lgpd-item">
+      <strong>1. Minimização e Finalidade Específica</strong>
+      Coletam-se apenas atributos essenciais à inscrição e análise de impacto regional (nome, nascimento, contato e região), evitando armazenar CPF, RG ou dados sensíveis de saúde/prontuários.
+    </div>
+    <div class="lgpd-item">
+      <strong>2. Consentimento Expresso e Transparência</strong>
+      Os campos obrigatórios <code>Consentimento_LGPD</code> (no cadastro) e <code>Aceite_LGPD</code> (no formulário de inscrição) registram autorização expressa para tratamento de dados e envio de confirmações.
+    </div>
+    <div class="lgpd-item">
+      <strong>3. Controle de Acesso por Papéis (RBAC)</strong>
+      Coordenação atua como <em>Owner</em>, voluntários como <em>Editor</em> restrito e investidores acessam somente o <em>Dashboard</em> em modo <em>Read-only</em> com indicadores agregados, sem expor contatos privados.
+    </div>
+    <div class="lgpd-item">
+      <strong>4. Segurança Técnica e Dados Sintéticos</strong>
+      Comunicação criptografada (HTTPS/TLS), integração autenticada via OAuth 2.0 (sem senhas expostas), histórico de backups em nuvem e uso exclusivo de dados fictícios nos testes acadêmicos.
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Conclusão:</strong> A arquitetura visual No-Code proposta elimina retrabalho e falhas de controle, devolve autonomia à equipe não técnica da ONG Vida Plena e fornece evidências quantitativas confiáveis (alcance territorial, engajamento recorrente e ocupação de vagas) para fundamentar a ampliação do financiamento social.
+  </div>
+
+  <footer class="footer-note">
+    <span>Referências: Airtable Documentation · Make.com Academy · LGPD (Lei nº 13.709/2018)</span>
+    <span>ONG Vida Plena — Banco de Dados Visual e Automação</span>
+  </footer>
+
+</body>
+</html>
